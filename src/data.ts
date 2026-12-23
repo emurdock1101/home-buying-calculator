@@ -2,16 +2,16 @@ import type { InputConfig, Inputs } from "./types";
 
 export const DEFAULT_VALUES: Inputs = {
   purchasePrice: "390000",
-  downPayment: "117000",
+  downPayment: "78000",
   interestRate: "5.75",
   loanTerm: "15",
   propertyTax: "1.05",
   homeInsurance: "125",
   hoaFees: "75",
-  maintenanceAnnual: "2000",
-  renovations: "30000",
-  utilities: "300",
-  annualIncome: "160000",
+  maintenanceAnnual: "3000",
+  renovations: "60000",
+  utilities: "350",
+  annualIncome: "180000",
   monthlyDebts: "0",
   buyingClosingCosts: "12500",
   prepaidEscrow: "4000",
@@ -20,7 +20,7 @@ export const DEFAULT_VALUES: Inputs = {
   safetyMultiplier: "2",
   monthlyRent: "3100",
   homeAppreciation: "3",
-  forcedAppreciation: "40000",
+  forcedAppreciation: "30000",
 };
 
 export const PROPERTY_INPUTS: InputConfig[] = [

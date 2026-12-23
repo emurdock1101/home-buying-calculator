@@ -8,10 +8,13 @@ import { SummaryColumn } from "./components/SummaryColumn";
 import type { CalculationResults } from "./types";
 import { OpportunityCostsColumn } from "./components/OpportunityCostsColumn";
 
+const DEFAULT_INTERVALS = [2, 3, 4, 5, 7, 10, 12, 15];
+
 export default function App() {
   const [inputs, setInputs] = useState(DEFAULT_VALUES);
+  const [intervals, setIntervals] = useState<number[]>(DEFAULT_INTERVALS);
 
-  const results: CalculationResults | null = calculateMetrics(inputs);
+  const results: CalculationResults | null = calculateMetrics(inputs, intervals);
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">
@@ -36,7 +39,7 @@ export default function App() {
         <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
           <InputsColumn inputs={inputs} setInputs={setInputs} />
           <SummaryColumn results={results} />
-          <OpportunityCostsColumn results={results} inputs={inputs} />
+          <OpportunityCostsColumn results={results} inputs={inputs} intervals={intervals} setIntervals={setIntervals} />
         </div>
       </div>
     </div>

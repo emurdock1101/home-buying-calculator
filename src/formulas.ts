@@ -58,7 +58,9 @@ function calculatePrincipalPaid(
   return totalPrincipalPaid;
 }
 
-export function calculateMetrics(inputs: Inputs): CalculationResults | null {
+const DEFAULT_INTERVALS = [2, 3, 4, 5, 7, 10, 12, 15];
+
+export function calculateMetrics(inputs: Inputs, intervals: number[] = DEFAULT_INTERVALS): CalculationResults | null {
   const price = parseFloat(inputs.purchasePrice);
   const down = parseFloat(inputs.downPayment);
   const rate = parseFloat(inputs.interestRate);
@@ -235,9 +237,9 @@ export function calculateMetrics(inputs: Inputs): CalculationResults | null {
     calculateLifetime(totalMonthly, term) +
     finalHomeValue * sellingClosingCostsRate;
 
-  const intervals = [2, 3, 4, 5, 7, 10, 12, 15];
+  const sortedIntervals = [...intervals].sort((a, b) => a - b);
 
-  const periodic: PeriodicCost[] = intervals.map((years) => {
+  const periodic: PeriodicCost[] = sortedIntervals.map((years) => {
     const months = years * MONTHS_IN_YEAR;
     const appreciationAmount = price * (Math.pow(1 + homeAppreciation, years) - 1);
 
