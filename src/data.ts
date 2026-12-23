@@ -18,7 +18,7 @@ export const DEFAULT_VALUES: Inputs = {
   sellingClosingCosts: "7",
   desiredMonthlyHousing: "4000",
   safetyMultiplier: "2",
-  monthlyRent: "3100",
+  monthlyRent: "2900",
   homeAppreciation: "3",
   forcedAppreciation: "30000",
 };
