@@ -229,12 +229,16 @@ export function calculateMetrics(inputs: Inputs, intervals: number[] = DEFAULT_I
     status: frontEndStatus,
   });
 
+  // Monthly cost without renovations (renovations are a lump-sum, not amortized)
+  const totalMonthlyWithoutRenovations = totalMonthly - monthlyRenovations;
+
   const finalHomeValue =
     price * Math.pow(1 + homeAppreciation, term) + forcedAppreciation;
   const totalLifetimeCost =
     down +
     buyingClosingCosts +
-    calculateLifetime(totalMonthly, term) +
+    renovationsTotal +
+    calculateLifetime(totalMonthlyWithoutRenovations, term) +
     finalHomeValue * sellingClosingCostsRate;
 
   const sortedIntervals = [...intervals].sort((a, b) => a - b);
@@ -257,18 +261,20 @@ export function calculateMetrics(inputs: Inputs, intervals: number[] = DEFAULT_I
       prepaidEscrow;
 
     const totalMortgage = mortgagePayment * months;
-    const totalMaintenance = (monthlyMaintenance + monthlyRenovations) * months;
+    const totalMaintenance = monthlyMaintenance * months;
     const totalUtilsHoa = (monthlyUtils + monthlyHoa) * months;
     const totalTaxIns = (monthlyTax + monthlyInsurance) * months;
 
     const currentPrice = price + appreciationAmount + forcedAppreciation;
     const sellingCosts = currentPrice * sellingClosingCostsRate;
 
+    // Renovations are an upfront lump-sum cost, not amortized monthly
     const totalSpent =
       down +
       buyingClosingCosts +
       prepaidEscrow +
-      totalMonthly * months +
+      renovationsTotal +
+      totalMonthlyWithoutRenovations * months +
       sellingCosts;
     const netCost = totalSpent - principalOwned;
 

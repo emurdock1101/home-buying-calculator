@@ -9,7 +9,7 @@ export const DEFAULT_VALUES: Inputs = {
   homeInsurance: "125",
   hoaFees: "75",
   maintenanceAnnual: "3000",
-  renovations: "60000",
+  renovations: "65000",
   utilities: "350",
   annualIncome: "180000",
   monthlyDebts: "0",

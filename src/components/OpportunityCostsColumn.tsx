@@ -210,7 +210,13 @@ export const OpportunityCostsColumn = ({
                               })}
                             </p>
                             <p className="text-[10px] text-gray-400">
-                              - Maint + Repairs: $
+                              - Renovations: $
+                              {parseFloat(inputs.renovations || "0").toLocaleString(undefined, {
+                                maximumFractionDigits: 0,
+                              })}
+                            </p>
+                            <p className="text-[10px] text-gray-400">
+                              - Maintenance: $
                               {p.totalMaintenance.toLocaleString(undefined, {
                                 maximumFractionDigits: 0,
                               })}
