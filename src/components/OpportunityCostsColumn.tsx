@@ -108,7 +108,7 @@ export const OpportunityCostsColumn = ({
                         }`}
                       >
                         <p className="text-[10px] font-bold uppercase text-gray-500">
-                          Rent Total
+                          Rent + Utilities Total
                         </p>
                         <p className="text-sm font-semibold">
                           $

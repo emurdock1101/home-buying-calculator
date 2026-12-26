@@ -19,8 +19,8 @@ export const DEFAULT_VALUES: Inputs = {
   desiredMonthlyHousing: "4000",
   safetyMultiplier: "2",
   monthlyRent: "2900",
-  homeAppreciation: "3",
-  forcedAppreciation: "30000",
+  homeAppreciation: "4",
+  forcedAppreciation: "40000",
 };
 
 export const PROPERTY_INPUTS: InputConfig[] = [
@@ -158,8 +158,8 @@ export const OTHER_INPUTS: InputConfig[] = [
   },
   {
     name: "monthlyRent",
-    label: "Potential Monthly Rent ($)",
-    sublabel: `Default: $${DEFAULT_VALUES.monthlyRent}`,
+    label: "Rent + Renter's Utilities ($/month)",
+    sublabel: `Default: $${DEFAULT_VALUES.monthlyRent} - include rent + utilities you'd pay as a renter`,
     placeholder: `Default: $${DEFAULT_VALUES.monthlyRent}`,
     isCurrency: true,
   },
